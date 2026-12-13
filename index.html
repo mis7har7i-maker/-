@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MASHARI | DIGITAL UNIVERSE</title>
+<meta name="claude:search" content="Personal portfolio website of MASHARI, a programmer interested in cybersecurity, game development and programming. Cyberpunk look with neon green, blue and purple glass panels, an interactive particle hero, a terminal for security basics, a code-editor tech stack and a filterable project gallery.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<style>
+:root{--bg:#05060a;--g:#00ff9c;--b:#00b8ff;--p:#a855ff;--tx:#e6edf7;--mu:#8b97ad;--ln:rgba(255,255,255,.09);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));background:var(--bg)}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(168,85,255,.14),transparent 60%),radial-gradient(900px 500px at 0% 40%,rgba(0,184,255,.08),transparent 60%),var(--bg);color:var(--tx);font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;line-height:1.6;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.disp{font-family:Orbitron,'JetBrains Mono',sans-serif}
+.glass{position:relative;background:rgba(255,255,255,.04);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--ln);border-radius:14px;transition:border-color .25s,transform .25s,box-shadow .25s;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(0,255,156,.14),transparent 70%)}
+.glass:hover::before,.glass:focus-within::before{opacity:1}
+.lift:hover{border-color:rgba(0,255,156,.5);transform:translateY(-3px);box-shadow:0 10px 40px -12px rgba(0,255,156,.35)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.65rem 1.25rem;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--g);color:#001b10;box-shadow:0 0 0 0 rgba(0,255,156,.5)}
+.btn-p:hover{box-shadow:0 0 28px rgba(0,255,156,.55)}
+.btn-s{border-color:rgba(0,184,255,.6);color:var(--b);background:rgba(0,184,255,.06)}
+.btn-s:hover{background:rgba(0,184,255,.16);box-shadow:0 0 24px rgba(0,184,255,.35)}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:6px}
+.glitch{position:relative;display:inline-block;text-shadow:0 0 28px rgba(0,255,156,.35)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none}
+.glitch::before{color:var(--b);animation:gl1 4.5s infinite steps(1);mix-blend-mode:screen}
+.glitch::after{color:var(--p);animation:gl2 4.5s infinite steps(1);mix-blend-mode:screen}
+@keyframes gl1{0%,92%,100%{clip-path:inset(0 0 100% 0);transform:none}93%{clip-path:inset(20% 0 55% 0);transform:translate(-5px,0)}96%{clip-path:inset(62% 0 8% 0);transform:translate(4px,0)}}
+@keyframes gl2{0%,90%,100%{clip-path:inset(0 0 100% 0);transform:none}91%{clip-path:inset(48% 0 30% 0);transform:translate(5px,0)}95%{clip-path:inset(8% 0 72% 0);transform:translate(-4px,0)}}
+.caret::after{content:"";display:inline-block;width:.6ch;height:1.05em;background:var(--g);vertical-align:-.15em;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.in{opacity:0;animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.grid-bg{background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 70%)}
+.cl{color:#5c6a85}.ck{color:var(--p)}.cs{color:var(--g)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#1f2a40;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.in{opacity:1}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const {useState,useEffect,useRef,useMemo}=React;
+const html=htm.bind(React.createElement);
+
+/* ============ EDIT HERE: all site text, links and data ============ */
+const SITE={
+  name:'MASHARI', sub:'DIGITAL UNIVERSE',
+  tagline:'Building the Future, One Line at a Time.',
+  intro:'A programmer with a deep interest in cybersecurity and game development. I build, break (legally) and learn, one line at a time.',
+  about:['I’m a programmer who is pulled in three directions at once: protecting systems, building worlds that people can play, and writing the code that holds both together.','This site is my digital home: what I’m exploring, what I’m learning and what I’m building. It grows as I do.'],
+};
+const LINKS={
+  github:{label:'GitHub',handle:'github.com/your-username',url:'https://github.com/'},
+  discord:{label:'Discord',handle:'your_discord_name',url:'https://discord.com/'},
+  email:{label:'Email',handle:'you@example.com',url:'mailto:you@example.com'},
+};
+/* Add your real games: {title,genre,engine,status,desc,img,url} */
+const GAMES=[];
+/* Add your real projects: {title,cat,desc,img,url,tags:[]}  cat: Security | Games | Web | Tools */
+const PROJECTS=[];
+const CATS=['All','Security','Games','Web','Tools'];
+/* Tech stack shown in the editor. Replace with what you actually use. */
+const TECH=[
+ {n:'JavaScript',f:'main.js',c:['// the language of the web','const wait = ms => new Promise(r => setTimeout(r, ms));','','async function boot() {','  await wait(300);','  console.log("online");','}','boot();']},
+ {n:'Python',f:'tools.py',c:['# scripts, automation, security tooling','from pathlib import Path','','def count_lines(p: str) -> int:','    return len(Path(p).read_text().splitlines())','','print(count_lines(__file__))']},
+ {n:'C#',f:'Player.cs',c:['// game logic (Unity style)','void Update() {','  float x = Input.GetAxis("Horizontal");','  transform.Translate(Vector3.right * x * speed * Time.deltaTime);','}']},
+ {n:'C++',f:'main.cpp',c:['// performance and low-level thinking','#include <iostream>','','int main() {','  std::cout << "hello, universe\\n";','  return 0;','}']},
+ {n:'React',f:'Card.jsx',c:['// component-driven interfaces','export function Card({ title }) {','  const [open, setOpen] = useState(false);','  return <button onClick={() => setOpen(!open)}>{title}</button>;','}']},
+ {n:'HTML + CSS',f:'index.css',c:['/* structure and style */','.panel {','  backdrop-filter: blur(14px);','  border: 1px solid rgb(255 255 255 / .1);','}']},
+];
+const SEC=[
+ {k:'network',t:'Network Security',cmd:'explain network-security',out:['Protecting the paths data travels on.','+ Firewalls allow or block traffic by rule','+ Segmentation keeps one breach from reaching everything','+ TLS encrypts data in transit','+ Logs and monitoring reveal what looks wrong']},
+ {k:'ethical',t:'Ethical Hacking',cmd:'explain ethical-hacking',out:['Testing systems the way attackers would, with permission.','+ Written scope and authorization come first','+ Flow: recon > assess > report > fix','+ Practice legally: CTFs, home labs, your own VMs','+ The goal is a safer system, never access']},
+ {k:'digital',t:'Digital Security',cmd:'explain digital-security',out:['Everyday habits that stop most attacks.','+ Unique passwords, kept in a password manager','+ Two-factor sign-in, ideally an app or hardware key','+ Updates installed promptly','+ Pause before clicking: phishing is the front door']},
+];
+/* =================================================================== */
+
+const P={shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',game:'M6 12h4m-2-2v4m7-1h.01M18 11h.01M17.3 5H6.7a4 4 0 0 0-3.9 3.1l-1.6 7A3 3 0 0 0 4.1 19c.9 0 1.7-.5 2.1-1.3L7 16h10l.8 1.7c.4.8 1.2 1.3 2.1 1.3a3 3 0 0 0 2.9-3.9l-1.6-7A4 4 0 0 0 17.3 5z',code:'M16 18l6-6-6-6M8 6l-6 6 6 6',git:'M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.4-3.7 1.4a12.8 12.8 0 0 0-6.8 0C6.7 2.7 5.6 3.1 5.6 3.1a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 4 10.3c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.6V22',mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm18 2l-10 7L2 6',chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',arrow:'M5 12h14m-7-7l7 7-7 7',menu:'M3 6h18M3 12h18M3 18h18',x:'M18 6L6 18M6 6l12 12',term:'M4 17l6-6-6-6m8 14h8',ext:'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3h6v6m-11 5L21 3',copy:'M9 9h11v11H9zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',plus:'M12 5v14M5 12h14'};
+const I=({n,s=20,c=''})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className=${c} aria-hidden="true"><path d=${P[n]}/></svg>`;
+
+function useTyped(text,speed=38,delay=900){
+  const [n,setN]=useState(0);
+  useEffect(()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){setN(text.length);return}
+    let i=0,t;const go=()=>{i++;setN(i);if(i<text.length)t=setTimeout(go,speed)};
+    t=setTimeout(go,delay);return()=>clearTimeout(t);
+  },[text]);
+  return text.slice(0,n);
+}
+
+function Field(){
+  const ref=useRef(null);
+  useEffect(()=>{
+    const cv=ref.current,x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w,h,pts=[],m={x:-999,y:-999},raf,run=true;
+    const cols=['0,255,156','0,184,255','168,85,255'];
+    const size=()=>{const d=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0);
+      pts=Array.from({length:Math.min(90,Math.floor(w*h/14000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,c:cols[Math.floor(Math.random()*3)]}))};
+    const frame=()=>{
+      x.clearRect(0,0,w,h);
+      for(const p of pts){
+        if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+          const dx=p.x-m.x,dy=p.y-m.y,d=dx*dx+dy*dy;if(d<22000){const f=(1-d/22000)*1.4,L=Math.sqrt(d)||1;p.x+=dx/L*f;p.y+=dy/L*f}}
+        x.fillStyle=`rgba(${p.c},.9)`;x.fillRect(p.x,p.y,2,2);
+      }
+      for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],d=(a.x-b.x)**2+(a.y-b.y)**2;
+        if(d<16000){x.strokeStyle=`rgba(${a.c},${.28*(1-d/16000)})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+      }
+      if(run&&!still)raf=requestAnimationFrame(frame);
+    };
+    const mv=e=>{const r=cv.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};
+    const vis=new IntersectionObserver(([e])=>{run=e.isIntersecting;if(run&&!still){cancelAnimationFrame(raf);frame()}});
+    size();frame();vis.observe(cv);addEventListener('resize',size);addEventListener('pointermove',mv);
+    return()=>{run=false;cancelAnimationFrame(raf);vis.disconnect();removeEventListener('resize',size);removeEventListener('pointermove',mv)};
+  },[]);
+  return html`<canvas ref=${ref} className="absolute inset-0 w-full h-full" aria-hidden="true"/>`;
+}
+
+const NAV=[['about','About'],['security','Cybersecurity'],['games','Games'],['stack','Programming'],['projects','Projects'],['contact','Contact']];
+function Nav(){
+  const [open,setOpen]=useState(false),[act,setAct]=useState('');
+  useEffect(()=>{
+    const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&setAct(e.target.id)),{rootMargin:'-45% 0px -50% 0px'});
+    NAV.forEach(([id])=>{const el=document.getElementById(id);el&&o.observe(el)});return()=>o.disconnect();
+  },[]);
+  const link=(id,l,cls='')=>html`<a key=${id} href=${'#'+id} onClick=${()=>setOpen(false)} className=${'px-3 py-2 rounded-lg text-sm transition-colors '+(act===id?'text-[var(--g)] bg-white/5':'text-[var(--mu)] hover:text-white')+' '+cls}>${l}</a>`;
+  return html`<header className="fixed left-0 right-0 z-50 px-3" style=${{top:'env(safe-area-inset-top,0px)'}}>
+    <nav className="glass mt-3 max-w-6xl mx-auto flex items-center justify-between px-4 h-14" aria-label="Main">
+      <a href="#home" className="disp font-black tracking-widest text-sm flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-sm bg-[var(--g)] shadow-[0_0_12px_var(--g)]"></span>MASHARI</a>
+      <div className="hidden md:flex gap-1">${NAV.map(([id,l])=>link(id,l))}</div>
+      <button className="md:hidden grid place-items-center w-11 h-11 -mr-2 cursor-pointer" aria-label=${open?'Close menu':'Open menu'} aria-expanded=${open} onClick=${()=>setOpen(!open)}><${I} n=${open?'x':'menu'} s=${24}/></button>
+    </nav>
+    ${open&&html`<div className="glass md:hidden max-w-6xl mx-auto mt-2 p-2 flex flex-col">${NAV.map(([id,l])=>link(id,l,'py-3'))}</div>`}
+  </header>`;
+}
+
+function Hero(){
+  const tag=useTyped(SITE.tagline);
+  const boot=['> init identity ............ ok','> load interests [3] ....... ok','> secure channel ........... ok','> universe online'];
+  return html`<section id="home" className="relative min-h-screen flex items-center overflow-hidden px-5">
+    <div className="absolute inset-0 grid-bg"></div><${Field}/>
+    <div className="relative z-10 max-w-6xl mx-auto w-full pt-28 pb-20 grid lg:grid-cols-[1.4fr_1fr] gap-10 items-center">
+      <div>
+        <p className="in text-xs text-[var(--g)] mb-4 tracking-widest" style=${{animationDelay:'.1s'}}>${'// '}${SITE.sub}</p>
+        <h1 className="in disp font-black text-[clamp(2.6rem,12vw,7.5rem)] leading-none tracking-tight" style=${{animationDelay:'.25s'}}><span className="glitch" data-text=${SITE.name}>${SITE.name}</span></h1>
+        <p className="mt-6 text-lg md:text-2xl text-[var(--b)] min-h-[2.2em] md:min-h-[1.6em]" aria-label=${SITE.tagline}><span className="caret">${tag}</span></p>
+        <p className="in mt-4 max-w-xl text-[var(--mu)]" style=${{animationDelay:'.6s'}}>${SITE.intro}</p>
+        <div className="in mt-8 flex flex-wrap gap-3" style=${{animationDelay:'.8s'}}>
+          <a href="#projects" className="btn btn-p">Explore My Projects <${I} n="arrow" s=${18}/></a>
+          <a href="#about" className="btn btn-s">About Me</a>
+        </div>
+      </div>
+      <div className="in glass hidden lg:block p-5 text-sm" style=${{animationDelay:'1s'}} aria-hidden="true">
+        <div className="flex gap-1.5 mb-4"><i className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></i><i className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></i><i className="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></i></div>
+        ${boot.map((l,i)=>html`<p key=${i} className=${i===3?'text-[var(--g)] mt-2':'text-[var(--mu)]'}>${l}</p>`)}
+      </div>
+    </div>
+  </section>`;
+}
+
+const Head=({path,title,sub})=>html`<div className="mb-10"><p className="text-xs text-[var(--g)] mb-2">${path}</p><h2 className="disp font-black text-3xl md:text-5xl">${title}</h2>${sub&&html`<p className="mt-3 text-[var(--mu)] max-w-2xl">${sub}</p>`}</div>`;
+const Sec=({id,children})=>html`<section id=${id} className="relative px-5 py-20 md:py-28"><div className="max-w-6xl mx-auto">${children}</div></section>`;
+
+function About(){
+  const cards=[['shield','Cybersecurity','Understanding how systems fail so they can be defended.','var(--g)'],['game','Game Development','Turning ideas, logic and art into worlds you can play.','var(--b)'],['code','Programming','The craft underneath everything: clean, readable, useful code.','var(--p)']];
+  return html`<${Sec} id="about"><${Head} path="~/about" title="About Me"/>
+    <div className="grid lg:grid-cols-[1fr_1.3fr] gap-8">
+      <div className="space-y-4 text-[var(--tx)]/90">${SITE.about.map((t,i)=>html`<p key=${i}>${t}</p>`)}</div>
+      <div className="grid sm:grid-cols-3 gap-4">${cards.map(([ic,t,d,c])=>html`<article key=${t} className="glass lift p-5"><span style=${{color:c}}><${I} n=${ic} s=${30}/></span><h3 className="mt-4 font-bold">${t}</h3><p className="mt-2 text-sm text-[var(--mu)]">${d}</p></article>`)}</div>
+    </div></${Sec}>`;
+}
+
+function Terminal(){
+  const [k,setK]=useState('network'),[n,setN]=useState(0);
+  const cur=SEC.find(s=>s.k===k);
+  useEffect(()=>{setN(0);if(matchMedia('(prefers-reduced-motion: reduce)').matches){setN(99);return}
+    let i=0;const t=setInterval(()=>{i++;setN(i);if(i>=cur.out.length)clearInterval(t)},320);return()=>clearInterval(t)},[k]);
+  return html`<div className="glass">
+    <div className="flex flex-wrap items-center gap-2 p-3 border-b border-white/10">
+      ${SEC.map(s=>html`<button key=${s.k} onClick=${()=>setK(s.k)} aria-pressed=${k===s.k} className=${'min-h-[44px] px-3 rounded-lg text-xs cursor-pointer transition-colors '+(k===s.k?'bg-[var(--g)] text-[#001b10] font-bold':'text-[var(--mu)] hover:text-white bg-white/5')}>${s.t}</button>`)}
+    </div>
+    <div className="p-5 min-h-[260px] text-sm md:text-[15px]" aria-live="polite">
+      <p><span className="text-[var(--p)]">mashari@universe</span><span className="text-[var(--mu)]">:~$ </span>${cur.cmd}</p>
+      ${cur.out.slice(0,n).map((l,i)=>html`<p key=${k+i} className=${l[0]==='+'?'text-[var(--g)] pl-2 mt-1':'text-[var(--tx)] mt-2'}>${l}</p>`)}
+      ${n<cur.out.length&&html`<p className="caret mt-1"></p>`}
+    </div></div>`;
+}
+
+function PassLab(){
+  const [v,setV]=useState(''),[show,setShow]=useState(false);
+  const r=useMemo(()=>{
+    if(!v)return null;
+    const pool=(/[a-z]/.test(v)?26:0)+(/[A-Z]/.test(v)?26:0)+(/\d/.test(v)?10:0)+(/[^A-Za-z0-9]/.test(v)?33:0);
+    const bits=v.length*Math.log2(pool||1),sec=Math.pow(2,bits)/2/1e10;
+    const fmt=s=>s<1?'instantly':s<60?'seconds':s<3600?'minutes':s<86400?'hours':s<3.15e7?'days':s<3.15e9?'years':'centuries+';
+    const lvl=bits<40?['Weak','#ff4d6d',20]:bits<60?['Fair','#ffbd2e',50]:bits<80?['Strong','var(--b)',78]:['Excellent','var(--g)',100];
+    return{bits:Math.round(bits),t:fmt(sec),lvl};
+  },[v]);
+  return html`<div className="glass p-5 mt-6"><label htmlFor="pw" className="flex items-center gap-2 text-sm font-bold"><${I} n="term" s=${18}/> Password strength lab</label>
+    <p className="text-xs text-[var(--mu)] mt-1">Runs only in your browser. Nothing is sent or saved.</p>
+    <div className="flex gap-2 mt-3"><input id="pw" type=${show?'text':'password'} value=${v} onChange=${e=>setV(e.target.value)} autoComplete="off" spellCheck="false" placeholder="Type a test password" className="flex-1 min-w-0 min-h-[44px] bg-black/40 border border-white/15 rounded-lg px-3 text-sm focus:border-[var(--g)] outline-none"/>
+    <button onClick=${()=>setShow(!show)} className="btn btn-s !px-3 text-xs">${show?'Hide':'Show'}</button></div>
+    <div className="mt-4 h-2 rounded bg-white/10 overflow-hidden"><div className="h-full transition-all duration-300" style=${{width:(r?r.lvl[2]:0)+'%',background:r?r.lvl[1]:'transparent'}}></div></div>
+    <p className="mt-3 text-sm min-h-[2.5rem]" aria-live="polite">${r?html`<b style=${{color:r.lvl[1]}}>${r.lvl[0]}</b>${' · ~'+r.bits+' bits · brute force at 10 billion guesses/s: '+r.t}`:html`<span className="text-[var(--mu)]">Longer beats clever. Try a long phrase.</span>`}</p></div>`;
+}
+
+function Security(){
+  return html`<${Sec} id="security"><${Head} path="~/security" title="Cybersecurity" sub="Defense first. Every example here is educational and safe to run."/>
+    <div className="grid lg:grid-cols-2 gap-6 items-start"><${Terminal}/><div><div className="glass p-5"><h3 className="font-bold">The mindset</h3><p className="mt-2 text-sm text-[var(--mu)]">Think like an attacker to build like a defender. Security is not a feature added at the end, it is a way of reading every line you write.</p></div><${PassLab}/></div></div></${Sec}>`;
+}
+
+function Art({img,i}){
+  const g=['linear-gradient(135deg,#00ff9c33,#00b8ff22)','linear-gradient(135deg,#a855ff44,#00b8ff22)','linear-gradient(135deg,#00b8ff33,#a855ff33)'][i%3];
+  return img?html`<img src=${img} alt="" loading="lazy" className="w-full h-40 object-cover"/>`:html`<div className="h-40 grid place-items-center border-b border-white/10" style=${{background:g}}><${I} n="game" s=${44} c="opacity-60"/></div>`;
+}
+function Games(){
+  const slots=GAMES.length?GAMES:[0,1,2].map(i=>({slot:true,title:'Slot '+(i+1)+' is open',desc:'Add your game to the GAMES list at the top of the file: title, genre, engine, image and link.'}));
+  return html`<${Sec} id="games"><${Head} path="~/games" title="Game Development" sub="Worlds, mechanics and the systems that make them feel alive."/>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${slots.map((g,i)=>html`<article key=${i} className=${'glass lift flex flex-col '+(g.slot?'border-dashed':'')}>
+      <${Art} img=${g.img} i=${i}/><div className="p-5 flex flex-col flex-1">
+      <div className="flex flex-wrap gap-2 text-[11px]">${g.slot?html`<span className="px-2 py-0.5 rounded bg-white/10 text-[var(--mu)]">Template</span>`:[g.genre,g.engine,g.status].filter(Boolean).map(t=>html`<span key=${t} className="px-2 py-0.5 rounded bg-[var(--b)]/15 text-[var(--b)]">${t}</span>`)}</div>
+      <h3 className="mt-3 font-bold">${g.title}</h3><p className="mt-2 text-sm text-[var(--mu)] flex-1">${g.desc}</p>
+      ${g.url&&html`<a href=${g.url} target="_blank" rel="noopener noreferrer" className="btn btn-s mt-4 self-start text-xs">Play / View <${I} n="ext" s=${16}/></a>`}</div></article>`)}</div></${Sec}>`;
+}
+
+function Stack(){
+  const [i,setI]=useState(0),t=TECH[i];
+  const tok=l=>/^\s*(\/\/|#|\/\*)/.test(l)?html`<span className="cl">${l}</span>`:l.split(/(\b(?:const|async|await|function|from|def|return|void|float|int|include|export|useState|import)\b|"[^"]*")/).map((s,j)=>/^(const|async|await|function|from|def|return|void|float|int|include|export|useState|import)$/.test(s)?html`<span key=${j} className="ck">${s}</span>`:/^"/.test(s)?html`<span key=${j} className="cs">${s}</span>`:s);
+  return html`<${Sec} id="stack"><${Head} path="~/stack" title="Programming" sub="Select a technology to open it in the editor."/>
+    <div className="grid md:grid-cols-[260px_1fr] gap-5">
+      <div className="grid grid-cols-2 md:grid-cols-1 gap-3" role="tablist" aria-label="Technologies">${TECH.map((x,k)=>html`<button key=${x.n} role="tab" aria-selected=${k===i} onClick=${()=>setI(k)} className=${'glass lift text-left px-4 min-h-[56px] cursor-pointer flex items-center justify-between '+(k===i?'!border-[var(--p)] shadow-[0_0_24px_-6px_var(--p)]':'')}><span className="font-bold text-sm">${x.n}</span><span className="text-[11px] text-[var(--mu)]">${x.f}</span></button>`)}</div>
+      <div className="glass" role="tabpanel"><div className="flex items-center gap-3 px-4 h-11 border-b border-white/10 text-xs"><span className="px-3 py-1 rounded-t bg-white/10 text-[var(--b)]">${t.f}</span><span className="text-[var(--mu)] ml-auto hidden sm:inline">UTF-8 · ${t.c.length} lines</span></div>
+      <pre className="p-4 overflow-x-auto text-sm leading-7 m-0">${t.c.map((l,k)=>html`<div key=${t.f+k} className="flex"><span className="w-8 shrink-0 text-right pr-4 select-none cl">${k+1}</span><code>${tok(l)||' '}</code></div>`)}</pre></div>
+    </div></${Sec}>`;
+}
+
+function Projects(){
+  const [cat,setCat]=useState('All');
+  const list=PROJECTS.length?PROJECTS:[['Security','Security project'],['Games','Game project'],['Web','Web project'],['Tools','Tool']].map(([c,t])=>({slot:true,cat:c,title:t+' (template)',desc:'Add real work to the PROJECTS list: title, category, description, image, link and tags.',tags:[c]}));
+  const shown=list.filter(p=>cat==='All'||p.cat===cat);
+  return html`<${Sec} id="projects"><${Head} path="~/projects" title="My Projects" sub="Filter by category. Cards marked Template are placeholders, not real work."/>
+    <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter projects">${CATS.map(c=>html`<button key=${c} onClick=${()=>setCat(c)} aria-pressed=${cat===c} className=${'btn !font-normal text-xs '+(cat===c?'btn-p !font-bold':'btn-s')}>${c} <span className="opacity-60">${c==='All'?list.length:list.filter(p=>p.cat===c).length}</span></button>`)}</div>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${shown.map((p,i)=>html`<article key=${p.title} className=${'glass lift flex flex-col '+(p.slot?'border-dashed':'')}><${Art} img=${p.img} i=${i+1}/>
+      <div className="p-5 flex flex-col flex-1"><div className="flex flex-wrap gap-2 text-[11px]">${p.slot&&html`<span className="px-2 py-0.5 rounded bg-white/10 text-[var(--mu)]">Template</span>`}<span className="px-2 py-0.5 rounded bg-[var(--p)]/20 text-[#d3b0ff]">${p.cat}</span>${(p.tags||[]).filter(t=>t!==p.cat).map(t=>html`<span key=${t} className="px-2 py-0.5 rounded bg-white/10 text-[var(--mu)]">${t}</span>`)}</div>
+      <h3 className="mt-3 font-bold">${p.title}</h3><p className="mt-2 text-sm text-[var(--mu)] flex-1">${p.desc}</p>
+      ${p.url&&html`<a href=${p.url} target="_blank" rel="noopener noreferrer" className="btn btn-s mt-4 self-start text-xs">Open <${I} n="ext" s=${16}/></a>`}</div></article>`)}</div></${Sec}>`;
+}
+
+function Contact(){
+  const [ok,setOk]=useState(false);
+  const copy=async()=>{try{await navigator.clipboard.writeText(LINKS.discord.handle);setOk(true);setTimeout(()=>setOk(false),1800)}catch(e){window.open(LINKS.discord.url,'_blank','noopener')}};
+  const cls='glass lift p-5 flex items-center gap-4 text-left w-full cursor-pointer';
+  const body=(ic,l,h,ex)=>html`<span className="text-[var(--g)]"><${I} n=${ic} s=${28}/></span><span className="flex-1 min-w-0"><b className="block">${l}</b><span className="text-xs text-[var(--mu)] break-all">${h}</span></span><${I} n=${ex} s=${18} c="text-[var(--mu)]"/>`;
+  return html`<${Sec} id="contact"><${Head} path="~/contact" title="Contact" sub="Open a channel. I’m always up for a conversation about code, security or games."/>
+    <div className="grid md:grid-cols-3 gap-5">
+      <a href=${LINKS.github.url} target="_blank" rel="noopener noreferrer" className=${cls}>${body('git',LINKS.github.label,LINKS.github.handle,'ext')}</a>
+      <button onClick=${copy} className=${cls} aria-live="polite">${body('chat',LINKS.discord.label,ok?'Copied to clipboard':LINKS.discord.handle+' · tap to copy','copy')}</button>
+      <a href=${LINKS.email.url} className=${cls}>${body('mail',LINKS.email.label,LINKS.email.handle,'arrow')}</a>
+    </div>
+    <footer className="mt-20 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-3 text-xs text-[var(--mu)]"><span>${'© '+new Date().getFullYear()+' '+SITE.name+' | '+SITE.sub}</span><a href="#home" className="hover:text-[var(--g)] py-2">Back to top ↑</a></footer></${Sec}>`;
+}
+
+function App(){
+  useEffect(()=>{
+    const mv=e=>{const c=e.target.closest&&e.target.closest('.glass');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}};
+    addEventListener('pointermove',mv,{passive:true});return()=>removeEventListener('pointermove',mv);
+  },[]);
+  return html`<${React.Fragment}><${Nav}/><main><${Hero}/><${About}/><${Security}/><${Games}/><${Stack}/><${Projects}/><${Contact}/></main></${React.Fragment}>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
